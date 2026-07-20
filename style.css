@@ -1,18 +1,18 @@
 /* ========================================
-   PORTFOLIO — AWWWARDS EDITORIAL REDESIGN
-   Solid palette. No gradients. Flat only.
+   PORTFOLIO — DARK MODE
+   Soft dark palette. No gradients. Flat only.
    ======================================== */
 
 :root {
-  --bg: #f4f1ea;
-  --bg-alt: #eae6dd;
-  --text: #111111;
-  --text-muted: #6b6660;
-  --accent: #d94f30;
-  --border: #d4cfc7;
+  --bg: #0e0f13;
+  --bg-alt: #16181f;
+  --text: #e8eaef;
+  --text-muted: #98a0b0;
+  --accent: #8ab4a0;
+  --border: #242733;
   --white: #ffffff;
 
-  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-display: "Sora", system-ui, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, sans-serif;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -55,7 +55,7 @@ img { max-width: 100%; display: block; }
 
 ::selection {
   background: var(--accent);
-  color: var(--white);
+  color: var(--bg);
 }
 
 /* ---- Scroll progress bar ---- */
@@ -82,7 +82,7 @@ img { max-width: 100%; display: block; }
   inset: 0;
   z-index: 1000;
   pointer-events: none;
-  opacity: 0.03;
+  opacity: 0.04;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -126,7 +126,7 @@ img { max-width: 100%; display: block; }
 }
 
 .nav.is-scrolled {
-  background: rgba(244, 241, 234, 0.92);
+  background: rgba(14, 15, 19, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   padding-block: 14px;
@@ -232,7 +232,7 @@ img { max-width: 100%; display: block; }
 
 .hero__name {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 800;
   line-height: 0.92;
   letter-spacing: -0.04em;
   margin-bottom: 28px;
@@ -286,13 +286,13 @@ img { max-width: 100%; display: block; }
 
 .btn--primary {
   background: var(--accent);
-  color: var(--white);
+  color: var(--bg);
   border: 2px solid var(--accent);
 }
 
 .btn--primary:hover {
-  background: #c0422a;
-  border-color: #c0422a;
+  background: #7aa692;
+  border-color: #7aa692;
 }
 
 .btn--ghost {
@@ -318,7 +318,7 @@ img { max-width: 100%; display: block; }
 }
 
 .hero__meta span:not(:last-child)::after {
-  content: "·";
+  content: "\00b7";
   position: absolute;
   right: -15px;
   color: var(--border);
@@ -332,7 +332,7 @@ img { max-width: 100%; display: block; }
   right: 0;
   overflow: hidden;
   white-space: nowrap;
-  opacity: 0.08;
+  opacity: 0.06;
   pointer-events: none;
 }
 
@@ -341,7 +341,7 @@ img { max-width: 100%; display: block; }
   gap: 60px;
   font-family: var(--font-display);
   font-size: clamp(4rem, 10vw, 10rem);
-  font-weight: 900;
+  font-weight: 800;
   letter-spacing: -0.03em;
   text-transform: uppercase;
   animation: marquee 25s linear infinite;
