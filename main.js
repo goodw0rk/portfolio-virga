@@ -5,6 +5,63 @@
 // Footer year
 document.getElementById("year").textContent = new Date().getFullYear();
 
+// ---- Scroll-progress bar ----
+const scrollBar = document.querySelector(".scroll-progress__bar");
+if (scrollBar) {
+  window.addEventListener("scroll", () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    scrollBar.style.width = pct + "%";
+  }, { passive: true });
+}
+
+// ---- Hero parallax (eyebrow + name) ----
+const heroEyebrow = document.querySelector(".hero__eyebrow");
+const heroName = document.querySelector(".hero__name");
+if (heroEyebrow && heroName) {
+  window.addEventListener("scroll", () => {
+    const y = Math.min(window.scrollY, 600);
+    heroEyebrow.style.transform = `translateY(${y * 0.15}px)`;
+    heroName.style.transform = `translateY(${y * 0.08}px)`;
+  }, { passive: true });
+}
+
+// ---- Capabilities progress fill on scroll-in ----
+const capItems = document.querySelectorAll(".cap__item");
+const capObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in-view");
+        capObserver.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.3 }
+);
+capItems.forEach((item) => {
+  const bar = document.createElement("div");
+  bar.className = "cap__progress";
+  item.appendChild(bar);
+  capObserver.observe(item);
+});
+
+// ---- Text-mask reveal for section titles ----
+const sectionTitles = document.querySelectorAll(".section__title");
+sectionTitles.forEach((t) => t.classList.add("text-mask"));
+const maskObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("revealed");
+        maskObserver.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.2 }
+);
+sectionTitles.forEach((t) => maskObserver.observe(t));
+
 // ---- Custom cursor ----
 const cursor = document.querySelector(".cursor");
 if (cursor && window.matchMedia("(pointer: fine)").matches) {
